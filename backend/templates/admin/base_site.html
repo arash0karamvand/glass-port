@@ -1,0 +1,7 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{{ title }} | Arash Admin{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/css/glass-admin.css' %}">{% endblock %}
+{% block branding %}<a href="{% url 'admin:index' %}" class="glass-brand"><span class="glass-brand-dot">A</span><span class="glass-brand-text">Arash<em>admin</em></span></a>{% endblock %}
+{% block nav-global %}{% endblock %}
+{% block footer %}<div id="glass-footer">Arash Karamvand — minimal admin</div>{{ block.super }}{% endblock %}

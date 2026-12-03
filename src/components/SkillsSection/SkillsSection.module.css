@@ -1,0 +1,248 @@
+/* ==========================================
+   Tabbed Liquid Glass Skills (SE-First -> Desktop)
+   ========================================== */
+
+.skillsContainer {
+    max-height: none !important;
+    overflow: hidden !important;
+    justify-content: center !important;
+    padding: 18px 14px !important;
+}
+
+.topBar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 14px;
+    width: 100%;
+}
+
+.headerText {
+    display: flex;
+    flex-direction: column;
+}
+
+/* کنترلر تب‌ها شبیه Segmented Control اپل */
+.tabGroup {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.22);
+    box-shadow:
+            inset 0 1px 2px rgba(0, 0, 0, 0.35),
+            0 1px 0 rgba(255, 255, 255, 0.12);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.tabBtn {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 7px 4px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tabBtn:hover {
+    color: #ffffff;
+}
+
+.tabActive {
+    color: #ffffff;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+            inset 0 0 0 1px rgba(255, 255, 255, 0.25),
+            inset 1px 1px 0 rgba(255, 255, 255, 0.45),
+            0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* شبکه کارت‌های مهارت: در iPhone SE تک‌ستونه و بسیار جمع‌وجور */
+.skillsList {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.skillItem {
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow:
+            inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+            inset 1px 1px 0 rgba(255, 255, 255, 0.25),
+            0 4px 14px rgba(0, 0, 0, 0.2);
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.itemEnter {
+    animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeSlideIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.skillItem:hover {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow:
+            inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+            inset 1px 1px 0 rgba(255, 255, 255, 0.4),
+            0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.itemHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+}
+
+.skillName {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.skillBadge {
+    font-size: 10px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.08);
+    padding: 2px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* نوار پیشرفت شیشه‌ای */
+.progressTrack {
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.55) 0%, #ffffff 100%);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+    transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================
+   گوشی‌های استاندارد (≥ 400px)
+   ========================================== */
+@media (min-width: 400px) {
+    .skillsContainer {
+        padding: 22px 18px !important;
+    }
+
+    .tabBtn {
+        font-size: 12px;
+        padding: 8px 8px;
+    }
+
+    .skillsList {
+        gap: 10px;
+    }
+
+    .skillItem {
+        padding: 12px 14px;
+    }
+
+    .skillName {
+        font-size: 13.5px;
+    }
+}
+
+/* ==========================================
+   Bootstrap Breakpoints
+   ========================================== */
+
+/* Small: ≥ 576px */
+@media (min-width: 576px) {
+    .skillsContainer {
+        padding: 26px 24px !important;
+    }
+
+    .skillsList {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
+
+/* Medium: ≥ 768px */
+@media (min-width: 768px) {
+    .topBar {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+
+    .tabGroup {
+        width: auto;
+        min-width: 310px;
+    }
+
+    .tabBtn {
+        font-size: 12.5px;
+        padding: 8px 14px;
+    }
+}
+
+/* Large: ≥ 992px */
+@media (min-width: 992px) {
+    .skillsContainer {
+        padding: 32px 38px !important;
+    }
+
+    .skillsList {
+        gap: 14px;
+    }
+
+    .skillItem {
+        padding: 15px 18px;
+        border-radius: 16px;
+    }
+
+    .skillName {
+        font-size: 14.5px;
+    }
+
+    .skillBadge {
+        font-size: 11px;
+        padding: 3px 9px;
+    }
+}

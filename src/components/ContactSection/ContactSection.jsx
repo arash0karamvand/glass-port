@@ -50,26 +50,14 @@ export default function ContactSection() {
                                 <p>arash@example.com</p>
                             </div>
                         </a>
-
-                        <a
-                            href="https://github.com"
-                            target="_blank"
-                            rel="noreferrer"
-                            className={styles.contactItem}
-                        >
+                        <a href="https://github.com" target="_blank" rel="noreferrer" className={styles.contactItem}>
                             <span className={styles.contactIcon}>💻</span>
                             <div>
                                 <small>GitHub</small>
                                 <p>github.com/arashkaramvand</p>
                             </div>
                         </a>
-
-                        <a
-                            href="https://linkedin.com"
-                            target="_blank"
-                            rel="noreferrer"
-                            className={styles.contactItem}
-                        >
+                        <a href="https://linkedin.com" target="_blank" rel="noreferrer" className={styles.contactItem}>
                             <span className={styles.contactIcon}>🔗</span>
                             <div>
                                 <small>LinkedIn</small>
@@ -82,41 +70,21 @@ export default function ContactSection() {
                 <form className={styles.contactForm} onSubmit={handleSubmit}>
                     <div className={styles.inputGroup}>
                         <label htmlFor="name">Your Name</label>
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            placeholder="John Doe"
-                            value={formData.name}
-                            onChange={handleChange}
-                            required
-                        />
+                        <input type="text" id="name" name="name" placeholder="John Doe"
+                               value={formData.name} onChange={handleChange} required />
                     </div>
 
                     <div className={styles.inputGroup}>
                         <label htmlFor="email">Email Address</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="john@example.com"
-                            value={formData.email}
-                            onChange={handleChange}
-                            required
-                        />
+                        <input type="email" id="email" name="email" placeholder="john@example.com"
+                               value={formData.email} onChange={handleChange} required />
                     </div>
 
                     <div className={styles.inputGroup}>
-                        <label htmlFor="message">Message</label>
-                        <textarea
-                            id="message"
-                            name="message"
-                            rows="3"
-                            placeholder="Tell me about your project..."
-                            value={formData.message}
-                            onChange={handleChange}
-                            required
-                        />
+                        <label htmlFor="message">Message <span className={styles.optional}>(optional)</span></label>
+                        <textarea id="message" name="message" rows="2"
+                                  placeholder="Tell me about your project..."
+                                  value={formData.message} onChange={handleChange} />
                     </div>
 
                     <button type="submit" className={`${glassStyles.btnPrimary} ${styles.submitBtn}`}>

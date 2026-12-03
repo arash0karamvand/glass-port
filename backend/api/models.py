@@ -38,10 +38,9 @@ class ContactInfo(models.Model):
 class ContactMessage(models.Model):
     name = models.CharField(max_length=100)
     email = models.EmailField()
-    message = models.TextField()
+    message = models.TextField(blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)
     is_read = models.BooleanField(default=False)
-    def __str__(self): return f"{self.name} - {self.email}"
 
 class FooterSettings(models.Model):
     name = models.CharField(max_length=100, default="Arash Karamvand")

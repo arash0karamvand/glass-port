@@ -18,7 +18,8 @@ export default function ContactSection() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        await fetch('/api/contact/', {            method: 'POST',
+        await fetch('/api/contact/', {
+            method: 'POST',
             headers: {'Content-Type':'application/json'},
             body: JSON.stringify(formData)
         }).catch(err => console.log(err));
@@ -34,7 +35,7 @@ export default function ContactSection() {
             }`}
         >
             <div className={styles.contactLayout}>
-                <div>
+                <div className={styles.contactInfo}>
                     <span className={glassStyles.sectionTag}>Get in Touch</span>
                     <h2 className={glassStyles.heading}>Let&apos;s Build Something Great Together</h2>
                     <p className={glassStyles.sectionDesc}>
@@ -110,7 +111,7 @@ export default function ContactSection() {
                         <textarea
                             id="message"
                             name="message"
-                            rows="4"
+                            rows="3"
                             placeholder="Tell me about your project..."
                             value={formData.message}
                             onChange={handleChange}

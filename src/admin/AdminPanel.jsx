@@ -69,8 +69,7 @@ export default function AdminPanel() {
         </div>
         <div className={styles.topActions}>
           <button className={styles.btnGhost} onClick={loadAll}>Reload</button>
-          <a className={styles.btnDark} href="http://127.0.0.1:8000/admin/" target="_blank" rel="noreferrer">Django admin</a>
-        </div>
+          <a className={styles.btnDark} href="/admin/" target="_blank" rel="noreferrer">Django admin</a>        </div>
       </div>
 
       {status && <div className={styles.status}>{status}</div>}

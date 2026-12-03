@@ -56,7 +56,7 @@ export default function SkillsSection() {
     }, []);
 
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/skills/')
+        fetch('/api/skills/')
             .then((r) => r.json())
             .then((data) => {
                 if (Array.isArray(data) && data.length) {

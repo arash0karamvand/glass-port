@@ -5,7 +5,7 @@ export default function Footer() {
     const [data, setData] = useState(null);
 
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/footer/')
+        fetch('/api/footer/')
             .then((res) => res.json())
             .then((d) => setData(d))
             .catch((err) => console.log('backend not reachable:', err));

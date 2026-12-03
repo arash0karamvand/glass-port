@@ -5,13 +5,13 @@ export default function Navbar({ activeSection, isScrolled, onNavigate }) {
     const [profile, setProfile] = useState(null);
 
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/profile/')
+        fetch('/api/profile/')
             .then((res) => res.json())
             .then((data) => setProfile(data));
     }, []);
 
     const avatarSrc = profile?.avatar
-        ? `http://127.0.0.1:8000${profile.avatar}`
+        ? profile.avatar
         : '/assets/Gemini_Generated_Image_p3gruap3gruap3gr.jpg';
 
     const handleLinkClick = (e, sectionId) => {

@@ -8,15 +8,13 @@ export default function HeroHeader() {
     const [profile, setProfile] = useState(null);
 
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/profile/')
-            .then((res) => res.json())
+        fetch('/api/profile/')            .then((res) => res.json())
             .then((data) => setProfile(data));
     }, []);
 
     const avatarSrc = profile?.avatar
-        ? `http://127.0.0.1:8000${profile.avatar}`
-        : '/assets/Gemini_Generated_Image_p3gruap3gruap3gr.jpg';
-
+        ? profile.avatar
+        : "/assets/Gemini_Generated_Image_p3gruap3gruap3gr.jpg";
     return (
         <header
             ref={ref}

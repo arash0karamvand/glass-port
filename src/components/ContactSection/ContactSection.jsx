@@ -18,8 +18,7 @@ export default function ContactSection() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        await fetch('http://127.0.0.1:8000/api/contact/', {
-            method: 'POST',
+        await fetch('/api/contact/', {            method: 'POST',
             headers: {'Content-Type':'application/json'},
             body: JSON.stringify(formData)
         }).catch(err => console.log(err));
